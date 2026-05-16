@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Control Servo</title>
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; height: 100vh;
+           margin: 0; background: #1a1a2e; color: white; }
+    h2 { margin-bottom: 40px; }
+    .btns { display: flex; gap: 30px; }
+    button {
+      width: 120px; height: 120px; font-size: 2.5rem;
+      border: none; border-radius: 16px; cursor: pointer;
+      background: #16213e; color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.1s;
+    }
+    button:active { transform: scale(0.93); }
+    #pos { margin-top: 30px; font-size: 1.1rem; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h2>Control Servo</h2>
+  <div class='btns'>
+    <button onclick="mover('izq')">&#8592;</button>
+    <button onclick="mover('der')">&#8594;</button>
+  </div>
+  <p id='pos'>Posición: 90°</p>
+  <script>
+    async function mover(dir) {
+      const res = await fetch('/mover?dir=' + dir);
+      const data = await res.json();
+      document.getElementById('pos').textContent = 'Posición: ' + data.pos + '°';
+    }
+  </script>
+</body>
+</html>
